@@ -4,22 +4,14 @@
 [![rank](https://make.fun/badge/news-image-20261205/fauzi418/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/fauzi418/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-One newspaper front page that sums up Saturday 5 December 2026: 58 stories,
-all checked against reporting dated that day, from all six continents —
-the F-16 down by Hormuz, the Reko Diq mine hostages, Kyiv hit again,
-a tunnel fire toll of 26 in Fujian, a third night of missiles at Riyadh,
-and US jobs falling while stocks slide, plus a realistic world map and
-dozens more one-liners. Nothing made up.
+The World in One Day — a 1024×1024 newspaper front page summing up Saturday 5 December 2026 in 58 verified stories across six continents, drawn with Pillow from a hand-built world map.
 
 ## Run it
 
 ```sh
+python3 generate.py
 python3 main.py
 ```
-
-That copies `entry.png` (1024×1024, drawn by `generate.py` from the
-verified story list) to `/output/entry.png`. Stdlib only, no network,
-deterministic — two runs write identical bytes.
 
 ---
 

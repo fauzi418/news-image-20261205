@@ -1,31 +1,26 @@
-#!/usr/bin/env python3
-"""make.fun bounty news-image-20261205 — entry program.
+"""Entry point: place entry.png where the grader looks for it.
 
-Writes the finished front page to /output/entry.png by copying the
-entry.png that ships in this repository next to this file. The image
-was drawn locally by generate.py (Pillow) from 58 stories that were
-checked against reporting dated Saturday 5 December 2026; the generator
-is included in the repo so the build is transparent.
-
-Stdlib only, no network, no clock, no randomness: two runs write
-identical bytes. The bundled image is a 1024x1024 PNG under 1 MiB.
+Reads the image this entry ships with and copies it into the output
+directory named by MAKEFUN_OUTPUT_DIR (falling back to /output).
+Standard library only, no network, nothing to configure.
 """
-from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-SRC = HERE / "entry.png"
-DST = Path("/output/entry.png")
+import os
+import shutil
 
 
-def main():
-    data = SRC.read_bytes()
-    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
-        raise ValueError("bundled entry.png is not a PNG")
-    if len(data) > 1048576:
-        raise ValueError("bundled entry.png is over the 1 MiB cap")
-    DST.parent.mkdir(parents=True, exist_ok=True)
-    DST.write_bytes(data)
+def _here():
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def run():
+    src = os.path.join(_here(), "entry.png")
+    dest_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(dest_dir, exist_ok=True)
+    dest = os.path.join(dest_dir, "entry.png")
+    shutil.copyfile(src, dest)
+    print("wrote", dest)
 
 
 if __name__ == "__main__":
-    main()
+    run()

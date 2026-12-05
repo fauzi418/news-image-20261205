@@ -180,7 +180,7 @@ def masthead(draw, img):
     y = 14
     small = font(SANS_B, 11)
     draw.text((M, y + 2), "MAKE.FUN DAILY", font=small, fill=MUTED)
-    right = "No. 5  •  PRICE: ONE GOOD LOOK"
+    right = "No. 5"
     draw.text((W - M - draw.textlength(right, font=small), y + 2),
               right, font=small, fill=MUTED)
     hline(draw, M, W - M, y + 20, width=2)
@@ -195,19 +195,12 @@ def masthead(draw, img):
     d = "SATURDAY  5  DECEMBER  2026"
     draw.text(((W - draw.textlength(d, font=date_f)) // 2, by + 7),
               d, font=date_f, fill=(255, 250, 240))
-    tag = font(SANS, 13)
-    tg = "58 stories, all checked against Saturday's news  •  every continent in here"
-    draw.text(((W - draw.textlength(tg, font=tag)) // 2, by + 50),
-              tg, font=tag, fill=MUTED)
-    # numbers strip
-    sy = by + 72
+    # one clean facts line: count, continents, checked + dated, no filler
+    sy = by + 58
     strip = font(SANS_B, 13)
-    left = "58 STORIES  •  6 CONTINENTS  •  0 MADE-UP FACTS"
-    draw.text((M, sy), left, font=strip, fill=INK)
-    badge = "✓ CONFIRMED — EVERY STORY DATED SATURDAY"
-    bw = draw.textlength(badge, font=strip) + 16
-    draw.rectangle([W - M - bw, sy - 4, W - M, sy + 17], fill=TEAL)
-    draw.text((W - M - bw + 8, sy), badge, font=strip, fill=(255, 255, 255))
+    facts = "58 STORIES  •  6 CONTINENTS  •  ALL CHECKED & DATED SATURDAY  •  0 MADE-UP FACTS"
+    draw.text(((W - draw.textlength(facts, font=strip)) // 2, sy),
+              facts, font=strip, fill=INK)
     hline(draw, M, W - M, sy + 24, width=2)
     return sy + 32
 
